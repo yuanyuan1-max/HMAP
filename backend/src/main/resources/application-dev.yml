@@ -1,0 +1,11 @@
+# 开发环境配置
+hmap:
+  environment:
+    # 开发环境不严格验证团队人数要求
+    strict-team-size-validation: false
+
+# 开发环境日志配置
+logging:
+  level:
+    com.hmap: debug
+    org.springframework.security: debug

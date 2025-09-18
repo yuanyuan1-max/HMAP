@@ -1,0 +1,78 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: hmap-backend
+  
+  # 数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/HMAP?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+        
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+      
+  # 静态资源配置
+  web:
+    resources:
+      static-locations: classpath:/static/,file:uploads/
+
+# 日志配置
+logging:
+  level:
+    com.hmap: debug
+    org.springframework.security: debug
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# 自定义配置
+hmap:
+  # JWT配置
+  jwt:
+    secret: hmapSecretKey2023
+    expiration: 2592000000 # 30天
+    
+  # 文件存储路径
+  upload:
+    path: ./uploads/
+    
+  # 文件下载路径
+  download:
+    path: ./downloads/
+    
+  # 环境配置
+  environment:
+    # 是否严格验证团队人数要求（生产环境为true，开发环境为false）
+    strict-team-size-validation: true
+    
+  # 反限速配置
+  anti-rate-limit:
+    # 缓存过期时间（毫秒）
+    cache-expire-time: 300000 # 5分钟
+    # 最大重试次数（-1表示无限重试）
+    max-retry-attempts: -1
+    # 基础延迟时间（毫秒）
+    base-delay: 500
+    # 每分钟最大请求次数（-1表示无限制）
+    max-requests-per-minute: -1
+    # 随机延迟范围（毫秒）
+    random-delay-min: 50
+    random-delay-max: 200

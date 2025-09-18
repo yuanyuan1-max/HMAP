@@ -1,0 +1,11 @@
+# 生产环境配置
+hmap:
+  environment:
+    # 生产环境严格验证团队人数要求
+    strict-team-size-validation: true
+
+# 生产环境日志配置
+logging:
+  level:
+    com.hmap: error
+    org.springframework.security: error
